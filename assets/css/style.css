@@ -74,9 +74,13 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(520px 380px at 78% 32%, rgba(19, 163, 180, .1), transparent 70%); }
 .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
 .hero-grid > * { min-width: 0; }
-.status { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); font-size: 14px; font-weight: 600; margin-bottom: 24px; }
-.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-2); box-shadow: 0 0 0 0 rgba(19, 163, 180, .5); animation: pulse 2s infinite; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(19, 163, 180, 0); } 100% { box-shadow: 0 0 0 0 rgba(19, 163, 180, 0); } }
+.role { display: grid; gap: 2px; margin: 0 0 22px; }
+.r1 { width: fit-content; font: 600 clamp(13px, 1.3vw, 15px) var(--mono); letter-spacing: .22em; text-transform: uppercase; background: linear-gradient(90deg, var(--ink) 0 40%, var(--teal-2) 50%, var(--ink) 60% 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s ease-in-out infinite; }
+@keyframes shine { 0%, 15% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
+.r2 { position: relative; width: fit-content; font: italic 600 clamp(30px, 3.6vw, 44px)/1.15 var(--serif); color: var(--teal); letter-spacing: -.02em; padding-bottom: 8px; }
+.r2::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--teal-2), rgba(19, 163, 180, 0)); transform-origin: left; animation: draw 1.4s .6s var(--ease) both; }
+.amp { color: var(--amber); font-weight: 700; margin-right: 4px; }
+@keyframes draw { from { transform: scaleX(0); } }
 h1 { font-size: clamp(48px, 7.4vw, 96px); letter-spacing: -.035em; line-height: 1; }
 .typeline { font: 500 clamp(16px, 1.8vw, 20px) var(--mono); color: var(--text-2); margin: 22px 0 20px; min-height: 1.6em; }
 .prompt { color: var(--teal-2); margin-right: 4px; }
